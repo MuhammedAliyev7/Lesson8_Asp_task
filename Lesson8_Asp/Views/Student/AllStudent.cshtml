@@ -1,0 +1,15 @@
+﻿@model List<AllStudentVM>
+
+
+@foreach (var student in Model)
+{
+    <div class="card mt-3" style="width: 18rem;">
+        <div class="card-body">
+            <h5 class="card-title">Ad Soyad: @student.Name @student.Surname</h5>
+            <h6 class="card-subtitle mb-2 text-muted">Email: @student.Email</h6>
+            <p class="card-text">Group: @student.GroupName</p>
+            <a asp-controller="Student" asp-action="DetailStudent" asp-route-id="@student.Id" class="card-link">Go Detail</a>
+            <a asp-controller="Student" asp-action="DeleteStudent" asp-route-id="@student.Id" class="card-link">Delete</a>
+        </div>
+    </div>
+}

@@ -1,0 +1,17 @@
+﻿@using Lesson8_Asp.Models.Entities.Concretes
+
+@model List<AllGroupsViewModel>
+
+
+@foreach(var group in Model)
+{
+    <div class="card mt-3" style="width: 18rem;">
+        <div class="card-body">
+            <h5 class="card-title">@group.Name</h5>
+            <h6 class="card-subtitle mb-2 text-muted">Telebe sayi: @group.StudentCount</h6>
+            <p class="card-text">@group.Description</p>
+            <a asp-controller="Group" asp-action="DetailGroup" asp-route-id="@group.Id" class="card-link">Go Detail</a>
+            <a asp-controller="Group" asp-action="DeleteGroup" asp-route-id="@group.Id" class="card-link">Delete</a>
+        </div>
+    </div>
+}
